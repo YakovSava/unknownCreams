@@ -49,6 +49,10 @@
       <HintPath>$(CoreDir)\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Alexx_'s medicals">
+      <HintPath>$(PluginsDir)\Alexx_'s medicals.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="CUCoreLib">
       <HintPath>$(PluginsDir)\CUCoreLib.dll</HintPath>
       <Private>false</Private>

@@ -26,6 +26,7 @@ namespace UnknownCreams
             ApplyDisinfect(def, doses, limb);
             ApplyBoneHeal(def, doses, limb);
             ApplyPain(def, doses, limb);
+            ApplyConditionRelief(def, doses, limb);
 
             if (def.Dye != null)
             {
@@ -105,6 +106,23 @@ namespace UnknownCreams
             limb.pain = Mathf.Clamp(limb.pain + increase, 0f, 100f);
             limb.body.happiness -= doses;
             limb.body.talker.EatBad();
+        }
+
+        private static void ApplyConditionRelief(CreamDefinition def, float doses, Limb limb)
+        {
+            if (def.Relief == null || !ModCompatibility.MedicalBrutalismLoaded)
+            {
+                return;
+            }
+
+            try
+            {
+                MedicalBrutalismCompat.Relieve(limb, def.Relief, doses);
+            }
+            catch (System.MissingMemberException error)
+            {
+                ModCompatibility.DisableMedicalBrutalism(error);
+            }
         }
 
         private static void ApplyLocalAnesthetic(Limb limb, float doses)

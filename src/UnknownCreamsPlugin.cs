@@ -10,6 +10,7 @@ namespace UnknownCreams
 {
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     [BepInDependency(CoreLibGuid)]
+    [BepInDependency(ModCompatibility.MedicalBrutalismGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class UnknownCreamsPlugin : BaseUnityPlugin
     {
         public const string PluginGuid = "YakovSava.UnknownCreams";
@@ -30,6 +31,7 @@ namespace UnknownCreams
 
         private void Awake()
         {
+            ModCompatibility.Detect();
             new Harmony(PluginGuid).PatchAll(typeof(UnknownCreamsPlugin).Assembly);
             SceneManager.activeSceneChanged += OnSceneChanged;
             TryRegister();
@@ -101,7 +103,7 @@ namespace UnknownCreams
                 CustomLiquidInfo liquid = new CustomLiquidInfo
                 {
                     name = def.Name,
-                    description = def.Description,
+                    description = DescribeCream(def),
                     color = def.Color,
                     valuePerLiter = def.Value * 5f,
                     healthUsable = true,
@@ -134,7 +136,7 @@ namespace UnknownCreams
                 CustomItemInfo info = new CustomItemInfo
                 {
                     fullName = def.Name,
-                    description = def.Description,
+                    description = DescribeCream(def),
                     category = "medical",
                     slotRotation = -45f,
                     usable = false,
@@ -194,6 +196,16 @@ namespace UnknownCreams
             };
 
             RecipeRegistry.Register(recipe);
+        }
+
+        private static string DescribeCream(CreamDefinition def)
+        {
+            if (def.Relief == null || !ModCompatibility.MedicalBrutalismLoaded)
+            {
+                return def.Description;
+            }
+
+            return def.Description + " " + def.Relief.Describe();
         }
 
         private static List<CraftingQuality> BuildQualities(CreamDefinition def)

@@ -13,6 +13,7 @@ Nexus Mods is the primary download. This repository contains the source code and
 - Casualties: Unknown (full game)
 - BepInEx 5 (x64)
 - CUCoreLib 1.1 or newer (hard dependency, plugin GUID `net.cucorelib`)
+- Medical Brutalism / Alexx's medicals (optional, plugin GUID `com.alexx_.medicalbrutalism`)
 
 ## Installation
 
@@ -57,6 +58,27 @@ Craft Nanozin-Plus from:
 
 The result is a full 50 ml tube. It restores skin and muscle at 3.5x, reduces broken-bone healing time, does not disinfect, and does not fix dislocations.
 
+## Medical Brutalism compatibility
+
+If Medical Brutalism is installed, the creams also treat its conditions. The integration is a soft dependency: without that mod nothing changes, and the extra lines are not added to item descriptions.
+
+Values are the progress removed per 10 ml dose. Bruises and lacerations heal from 100 to 0, burn scars from 360 to 0, muscle strain is a 0-100 meter.
+
+| Item | Bruise | Laceration | Burn scar | Muscle strain |
+|---|---:|---:|---:|---:|
+| Vaseline | — | — | 10 | — |
+| Nanozin | 35 | 30 | 90 | 30 |
+| Extract of Aloe | 10 | — | 60 | — |
+| Honey Balm | 8 | 8 | 40 | — |
+| Heparinoid Gel | 45 | — | — | 25 |
+| Stim-Gel | 25 | 25 | 50 | 20 |
+| Nanozin-Plus | 40 | 35 | 100 | 35 |
+
+Notes:
+
+- Burn relief applies to the healing burn scar, not to a limb that is still on fire.
+- If a Medical Brutalism update renames the fields the integration relies on, it disables itself and logs a warning instead of breaking the creams.
+
 ## Skin colouring
 
 Zelenka / Iodine, Auto-Tanning Spray, Warrior Paint, and Clown White tint the treated limb. The colour fades over time and is applied per limb, matching the vanilla limb-based medical action.
@@ -89,7 +111,7 @@ Requirements: .NET SDK 7 or newer.
 dotnet build -c Release
 ```
 
-`UnknownCreams.csproj` references the game assemblies through the `GameDir` property. If the game is installed elsewhere, change `GameDir` at the top of the project file:
+`UnknownCreams.csproj` references the game assemblies through the `GameDir` property. It also references `Alexx_'s medicals.dll` from `BepInEx/plugins`, so Medical Brutalism must be installed to build. If the game is installed elsewhere, change `GameDir` at the top of the project file:
 
 ```xml
 <GameDir>\steamapps\common\Casualties Unknown</GameDir>
@@ -105,6 +127,9 @@ src/CreamDefinition.cs     data model
 src/CreamEffects.cs        healing, disinfection, pain, fractures
 src/SkinDye.cs             per-limb skin tinting
 src/CreamContainers.cs     tube content initialisation
+src/ConditionRelief.cs     per-cream relief values for Medical Brutalism conditions
+src/ModCompatibility.cs    detection of optional mods
+src/MedicalBrutalismCompat.cs  bruise, laceration, burn and strain treatment
 src/UnknownCreamsPlugin.cs registration and crafting recipe
 ```
 

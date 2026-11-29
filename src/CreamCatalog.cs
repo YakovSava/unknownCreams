@@ -14,6 +14,10 @@ namespace UnknownCreams
                 Description = "Plain petroleum jelly. Restores skin at a barely noticeable 0.05x rate and does not disinfect. It cannot be used as a disinfectant in crafting.",
                 Color = new Color(0.93f, 0.9f, 0.78f),
                 SkinRate = 0.05f,
+                Relief = new ConditionRelief
+                {
+                    Burn = 10f
+                },
                 SpawnFrequency = 2,
                 Value = 1,
                 Recognition = 2
@@ -28,6 +32,13 @@ namespace UnknownCreams
                 MuscleRate = 3f,
                 DisinfectSeconds = 600f,
                 DisinfectQuality = 1f,
+                Relief = new ConditionRelief
+                {
+                    Bruise = 35f,
+                    Laceration = 30f,
+                    Burn = 90f,
+                    MuscleStrain = 30f
+                },
                 SpawnFrequency = 1,
                 Value = 25,
                 Recognition = 6
@@ -40,6 +51,11 @@ namespace UnknownCreams
                 Color = new Color(0.45f, 0.8f, 0.45f),
                 SkinRate = 0.05f,
                 Drink = DrinkEffect.Aloe,
+                Relief = new ConditionRelief
+                {
+                    Bruise = 10f,
+                    Burn = 60f
+                },
                 SpawnFrequency = 2,
                 Value = 2,
                 Recognition = 2
@@ -52,6 +68,12 @@ namespace UnknownCreams
                 Color = new Color(0.95f, 0.7f, 0.25f),
                 SkinRate = 0.3f,
                 DisinfectSeconds = 90f,
+                Relief = new ConditionRelief
+                {
+                    Bruise = 8f,
+                    Laceration = 8f,
+                    Burn = 40f
+                },
                 SpawnFrequency = 2,
                 Value = 4,
                 Recognition = 3
@@ -93,6 +115,11 @@ namespace UnknownCreams
                 SkinRate = 0.5f,
                 MuscleRate = 0.5f,
                 DisinfectSeconds = 120f,
+                Relief = new ConditionRelief
+                {
+                    Bruise = 45f,
+                    MuscleStrain = 25f
+                },
                 SpawnFrequency = 1,
                 Value = 6,
                 Recognition = 5
@@ -105,6 +132,13 @@ namespace UnknownCreams
                 Color = new Color(0.9f, 0.3f, 0.6f),
                 SkinRate = 2f,
                 MuscleRate = 2f,
+                Relief = new ConditionRelief
+                {
+                    Bruise = 25f,
+                    Laceration = 25f,
+                    Burn = 50f,
+                    MuscleStrain = 20f
+                },
                 SpawnFrequency = 1,
                 Value = 20,
                 Recognition = 6
@@ -133,6 +167,13 @@ namespace UnknownCreams
                 SkinRate = 3.5f,
                 MuscleRate = 3.5f,
                 BoneHealSeconds = 20f,
+                Relief = new ConditionRelief
+                {
+                    Bruise = 40f,
+                    Laceration = 35f,
+                    Burn = 100f,
+                    MuscleStrain = 35f
+                },
                 SpawnFrequency = 0,
                 Value = 40,
                 Recognition = 8

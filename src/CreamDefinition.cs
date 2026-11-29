@@ -17,6 +17,7 @@ namespace UnknownCreams
         internal PainEffect Pain;
         internal float PainIncreaseMin;
         internal float PainIncreaseMax;
+        internal ConditionRelief Relief;
         internal DrinkEffect Drink;
         internal int SpawnFrequency;
         internal int Value;
